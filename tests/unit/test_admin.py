@@ -48,7 +48,7 @@ async def session() -> AsyncIterator[AsyncSession]:
 @pytest.mark.parametrize(
     ("sender", "chat_type", "text", "expected"),
     [
-        (44, "private", "/admin", None),
+        (44, "private", "/admin", texts.ADMIN_ACCESS_DENIED.format(id=44)),
         (44, "private", "/broadcast Test", None),
         (ADMIN_ID, "group", "/broadcast Test", None),
         (ADMIN_ID, "private", "/admin", texts.ADMIN_PANEL.format(count=2)),

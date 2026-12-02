@@ -22,7 +22,10 @@ async def admin_handler(message: Message, session: AsyncSession) -> None:
     """Show the account count and announcement instructions to the admin."""
 
     settings = get_settings()
-    if message.from_user is None or message.from_user.id != settings.admin_telegram_id:
+    if message.from_user is None:
+        return
+    if message.from_user.id != settings.admin_telegram_id:
+        await message.answer(texts.ADMIN_ACCESS_DENIED.format(id=message.from_user.id))
         return
     count = await AdminService(session, settings.page_size).count_registered()
     await message.answer(texts.ADMIN_PANEL.format(count=count))

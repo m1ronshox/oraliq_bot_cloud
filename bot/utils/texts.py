@@ -19,6 +19,7 @@ HELP = (
 CANCELLED = "Bekor qilindi."
 ADMIN_BROADCAST_USAGE = "Hammaga xabar yuborish uchun: /broadcast Xabar matni"
 ADMIN_PANEL = "Ro'yxatdan o'tgan foydalanuvchilar: {count}\n\n" + ADMIN_BROADCAST_USAGE
+ADMIN_ACCESS_DENIED = "Bu akkauntga admin ruxsati berilmagan. Telegram ID: {id}."
 ADMIN_BROADCAST_BUSY = "Avvalgi xabar hali yuborilyapti."
 ADMIN_BROADCAST_STARTED = "Xabar yuborish boshlandi."
 ADMIN_BROADCAST_RESULT = "Xabar yuborildi: {sent}. Yetkazib bo'lmadi: {failed}."
