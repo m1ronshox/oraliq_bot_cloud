@@ -138,4 +138,16 @@ async def test_help_button_uses_the_same_text_as_help_command() -> None:
 
     await help_handler(message)
 
-    assert message.answer.await_args.args[0] == texts.HELP
+    guide = message.answer.await_args.args[0]
+    assert guide == texts.HELP
+    for action in (
+        texts.UPLOAD_BUTTON,
+        texts.CATEGORIES_BUTTON,
+        texts.SEARCH_BUTTON,
+        texts.FILES_BUTTON,
+        "/search",
+        "/storage",
+        "/cancel",
+    ):
+        assert action in guide
+    assert "/help" not in guide
