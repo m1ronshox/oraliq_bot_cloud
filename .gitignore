@@ -1,0 +1,11 @@
+.venv/
+venv/
+.env
+__pycache__/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.test-deps/
+*.db
+*.db-shm
+*.db-wal
