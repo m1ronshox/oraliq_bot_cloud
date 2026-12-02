@@ -41,9 +41,11 @@ class Settings(BaseSettings):
     database_url: str = Field(validation_alias="DATABASE_URL")
     log_level: str = Field(default="INFO", validation_alias="LOG_LEVEL")
     port: int | None = Field(default=None, validation_alias="PORT")
-    max_file_size_mb: int = Field(default=20, validation_alias="MAX_FILE_SIZE_MB")
-    user_quota_bytes: int = Field(default=1024**3, validation_alias="USER_QUOTA_BYTES")
-    user_quota_files: int = Field(default=500, validation_alias="USER_QUOTA_FILES")
+    max_file_size_mb: int = Field(default=50, validation_alias="MAX_FILE_SIZE_MB")
+    user_quota_bytes: int = Field(
+        default=5 * 1024**3, validation_alias="USER_QUOTA_BYTES"
+    )
+    user_quota_files: int = Field(default=2000, validation_alias="USER_QUOTA_FILES")
     page_size: int = Field(default=8, validation_alias="PAGE_SIZE")
 
 

@@ -6,6 +6,7 @@ from typing import Literal, cast
 from sqlalchemy import func, select, update
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
 
 from bot.db.models import Category, File, FileType
 
@@ -121,11 +122,10 @@ class FileRepository:
     ) -> list[File]:
         """Search active files by a literal case-insensitive substring."""
 
-        pattern = _escaped_like_pattern(query)
         statement = select(File).where(
             File.user_id == user_id,
             File.is_deleted.is_(False),
-            File.file_name.ilike(pattern, escape="\\"),
+            self._name_matches(query),
         )
         if self.session.get_bind().dialect.name == "postgresql":
             statement = statement.order_by(
@@ -144,9 +144,16 @@ class FileRepository:
         statement = select(func.count(File.id)).where(
             File.user_id == user_id,
             File.is_deleted.is_(False),
-            File.file_name.ilike(_escaped_like_pattern(query), escape="\\"),
+            self._name_matches(query),
         )
         return int(await self.session.scalar(statement) or 0)
+
+    def _name_matches(self, query: str) -> ColumnElement[bool]:
+        pattern = _escaped_like_pattern(query)
+        if self.session.get_bind().dialect.name == "postgresql":
+            # Match the expression used by the PostgreSQL trigram index.
+            return func.lower(File.file_name).like(func.lower(pattern), escape="\\")
+        return File.file_name.ilike(pattern, escape="\\")
 
     async def move_to_category(
         self, user_id: int, file_id: int, category_id: int | None

@@ -216,7 +216,7 @@ async def test_file_repository_ownership_and_soft_delete_filters(
         ]
         assert await repository.count_by_category(owner.id, own_category.id) == 1
         assert await repository.search_by_name(owner.id, "OWN", 0, 8) == [own_file]
-        assert await repository.count_search(owner.id, "own") == 1
+        assert await repository.count_search(owner.id, "OWN") == 1
         assert await repository.find_duplicate(owner.id, "own") == own_file
         moved = await repository.move_to_category(owner.id, own_file.id, None)
         assert moved is not None and moved.category_id is None

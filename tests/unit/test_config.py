@@ -2,7 +2,7 @@
 
 import pytest
 
-from bot.config import get_settings, normalize_database_url
+from bot.config import Settings, get_settings, normalize_database_url
 
 
 @pytest.mark.parametrize(
@@ -38,6 +38,13 @@ def test_normalize_database_url_preserves_special_password() -> None:
     assert normalize_database_url(url) == (
         "postgresql+asyncpg://user:p%40ss%3Aword%21@localhost:5432/db"
     )
+
+
+def test_default_file_limits() -> None:
+    fields = Settings.model_fields
+    assert fields["max_file_size_mb"].default == 50
+    assert fields["user_quota_bytes"].default == 5 * 1024**3
+    assert fields["user_quota_files"].default == 2000
 
 
 def test_settings_load_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
