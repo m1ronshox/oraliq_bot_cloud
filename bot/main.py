@@ -18,6 +18,7 @@ from sqlalchemy.engine import make_url
 
 from bot.config import get_settings, normalize_database_url
 from bot.db.session import async_session_factory, engine
+from bot.handlers.admin import router as admin_router
 from bot.handlers.categories import router as categories_router
 from bot.handlers.files import router as files_router
 from bot.handlers.search import router as search_router
@@ -122,6 +123,7 @@ async def main() -> None:
     dispatcher.update.middleware(UserMiddleware())
     dispatcher.update.middleware(ThrottlingMiddleware())
     dispatcher.include_router(start_router)
+    dispatcher.include_router(admin_router)
     dispatcher.include_router(categories_router)
     dispatcher.include_router(search_router)
     dispatcher.include_router(files_router)

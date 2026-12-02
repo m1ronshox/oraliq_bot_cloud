@@ -17,6 +17,11 @@ HELP = (
     "/cancel — joriy amalni bekor qilish."
 )
 CANCELLED = "Bekor qilindi."
+ADMIN_BROADCAST_USAGE = "Hammaga xabar yuborish uchun: /broadcast Xabar matni"
+ADMIN_PANEL = "Ro'yxatdan o'tgan foydalanuvchilar: {count}\n\n" + ADMIN_BROADCAST_USAGE
+ADMIN_BROADCAST_BUSY = "Avvalgi xabar hali yuborilyapti."
+ADMIN_BROADCAST_STARTED = "Xabar yuborish boshlandi."
+ADMIN_BROADCAST_RESULT = "Xabar yuborildi: {sent}. Yetkazib bo'lmadi: {failed}."
 UPLOAD_CATEGORY_HEADER = "Qaysi kategoriyaga saqlaymiz?"
 UPLOAD_CATEGORY_LIMIT_NOTE = "Faqat dastlabki 20 ta kategoriya ko'rsatildi."
 UPLOAD_NO_CATEGORY = "Kategoriyasiz saqlash"

@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     )
     user_quota_files: int = Field(default=2000, validation_alias="USER_QUOTA_FILES")
     page_size: int = Field(default=8, validation_alias="PAGE_SIZE")
+    admin_telegram_id: int = Field(
+        default=8892625170, ge=0, validation_alias="ADMIN_TELEGRAM_ID"
+    )
 
 
 @lru_cache
