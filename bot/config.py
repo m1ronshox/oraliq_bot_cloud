@@ -50,6 +50,16 @@ class Settings(BaseSettings):
     admin_telegram_id: int = Field(
         default=8892625170, ge=0, validation_alias="ADMIN_TELEGRAM_ID"
     )
+    admin_telegram_ids: set[int] = Field(
+        default_factory=set, validation_alias="ADMIN_TELEGRAM_IDS"
+    )
+
+    def is_admin(self, telegram_id: int) -> bool:
+        """Check the configured Telegram admin IDs."""
+
+        if self.admin_telegram_ids:
+            return telegram_id > 0 and telegram_id in self.admin_telegram_ids
+        return telegram_id > 0 and telegram_id == self.admin_telegram_id
 
 
 @lru_cache

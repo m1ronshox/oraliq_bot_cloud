@@ -17,7 +17,8 @@ from bot.handlers import admin
 from bot.services.admin import AdminService
 from bot.utils import texts
 
-ADMIN_ID = 8892625170
+ADMIN_ID = 9000000001
+SECOND_ADMIN_ID = 9000000002
 
 
 @pytest.fixture(scope="module")
@@ -49,12 +50,19 @@ async def session() -> AsyncIterator[AsyncSession]:
     ("sender", "chat_type", "text", "expected"),
     [
         (44, "private", "/admin", texts.ADMIN_ACCESS_DENIED.format(id=44)),
+        (
+            9000000003,
+            "private",
+            "/admin",
+            texts.ADMIN_ACCESS_DENIED.format(id=9000000003),
+        ),
         (44, "private", "/broadcast Test", None),
         (ADMIN_ID, "group", "/broadcast Test", None),
         (ADMIN_ID, "private", "/admin", texts.ADMIN_PANEL.format(count=2)),
+        (SECOND_ADMIN_ID, "private", "/admin", texts.ADMIN_PANEL.format(count=2)),
         (ADMIN_ID, "private", "/broadcast", texts.ADMIN_BROADCAST_USAGE),
         (
-            ADMIN_ID,
+            SECOND_ADMIN_ID,
             "private",
             "/broadcast A < B",
             texts.ADMIN_BROADCAST_RESULT.format(sent=2, failed=0),
@@ -71,10 +79,12 @@ async def test_admin_commands(
     dispatcher: Dispatcher,
 ) -> None:
     monkeypatch.delenv("ADMIN_TELEGRAM_ID", raising=False)
+    monkeypatch.setenv("ADMIN_TELEGRAM_IDS", f"[{ADMIN_ID},{SECOND_ADMIN_ID}]")
     settings = Settings(
         BOT_TOKEN="123:TEST", DATABASE_URL="sqlite+aiosqlite://", _env_file=None
     )
-    assert settings.admin_telegram_id == ADMIN_ID
+    assert settings.admin_telegram_ids == {ADMIN_ID, SECOND_ADMIN_ID}
+    assert not settings.is_admin(settings.admin_telegram_id)
     monkeypatch.setattr(admin, "get_settings", lambda: settings)
     request = AsyncMock()
     bot = Bot(settings.bot_token, session=request)

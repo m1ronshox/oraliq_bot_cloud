@@ -24,7 +24,7 @@ async def admin_handler(message: Message, session: AsyncSession) -> None:
     settings = get_settings()
     if message.from_user is None:
         return
-    if message.from_user.id != settings.admin_telegram_id:
+    if not settings.is_admin(message.from_user.id):
         await message.answer(texts.ADMIN_ACCESS_DENIED.format(id=message.from_user.id))
         return
     count = await AdminService(session, settings.page_size).count_registered()
@@ -38,7 +38,7 @@ async def broadcast_handler(
     """Send the admin's announcement and report its results."""
 
     settings = get_settings()
-    if message.from_user is None or message.from_user.id != settings.admin_telegram_id:
+    if message.from_user is None or not settings.is_admin(message.from_user.id):
         return
     announcement = (command.args or "").strip()
     if not announcement:
